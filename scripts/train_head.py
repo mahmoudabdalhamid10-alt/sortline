@@ -89,6 +89,10 @@ def main() -> None:
             np.save(ARTIFACTS / "test_labels.npy", y[split])
             (ARTIFACTS / "classes.json").write_text(json.dumps(list(clf.classes_)))
 
+    import joblib
+
+    joblib.dump({"model": clf, "classes": list(clf.classes_)}, ARTIFACTS / "head.joblib")
+
     majority = pd.Series(y["train"]).mode()[0]
     metrics["baseline_majority_class"] = {
         "class": majority,

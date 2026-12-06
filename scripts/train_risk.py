@@ -109,9 +109,36 @@ def backtest(weekly: pd.DataFrame) -> dict:
     return summary
 
 
+def score_next_week(weekly: pd.DataFrame) -> pd.DataFrame:
+    """Fit on all complete weeks and score the most recent one, for the service."""
+    feats = [
+        c
+        for c in weekly.columns
+        if c.startswith(("lag_", "roll_", "trend", "log_", "month_", "borough_share"))
+    ] + ["district_code"]
+    data = weekly.dropna(subset=feats + ["target"]).copy()
+    latest_week = data["week"].max()
+    train = data[data["week"] < latest_week]
+    current = data[data["week"] == latest_week].copy()
+    model = HistGradientBoostingClassifier(
+        max_iter=400,
+        learning_rate=0.05,
+        random_state=7,
+        categorical_features=[feats.index("district_code")],
+    )
+    model.fit(train[feats], train["target"].astype(int))
+    current["risk"] = model.predict_proba(current[feats])[:, 1]
+    current["recent_weekly_complaints"] = current["lag_1"]
+    current["week"] = current["week"].dt.strftime("%Y-%m-%d")
+    return current[["week", "community_board", "risk", "recent_weekly_complaints"]].sort_values(
+        "risk", ascending=False
+    )
+
+
 def main() -> None:
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
     weekly = add_features(load_weekly())
+    score_next_week(weekly).to_csv(ARTIFACTS / "district_risk.csv", index=False)
     summary = backtest(weekly)
     (ARTIFACTS / "risk_metrics.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps({k: v for k, v in summary.items() if k != "per_week"}, indent=2))
