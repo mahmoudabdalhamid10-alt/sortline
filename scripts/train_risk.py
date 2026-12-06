@@ -25,6 +25,8 @@ LOOKBACK = 8  # weeks of history used as features
 
 def load_weekly() -> pd.DataFrame:
     df = pd.read_csv(RAW, parse_dates=["day"])
+    # "Unspecified <borough>" rows are geocoding fallbacks, not real districts
+    df = df[~df["community_board"].str.startswith("Unspecified")]
     df["week"] = df["day"].dt.to_period("W-SUN").dt.start_time
     weekly = df.groupby(["community_board", "week"], as_index=False)["n"].sum()
     return weekly

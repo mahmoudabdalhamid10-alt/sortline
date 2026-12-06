@@ -41,7 +41,7 @@
     <textarea id="items">[0.02,0.01,0.03,0.88,0.01,0.01,0.03,0.00,0.01]
 [0.01,0.79,0.01,0.02,0.06,0.01,0.09,0.00,0.01]
 [0.01,0.02,0.01,0.02,0.02,0.01,0.89,0.01,0.01]</textarea>
-    <p><button id="run">Audit</button></p>
+    <p><button id="run" onclick="runAudit()">Audit</button></p>
     <div id="result"></div>
   </section>
 
@@ -53,7 +53,7 @@
 <script>
 const MATERIALS = ["Cardboard","Food Organics","Glass","Metal","Miscellaneous Trash","Paper","Plastic","Textile Trash","Vegetation"];
 
-document.getElementById('run').onclick = async () => {
+const runAudit = async () => {
   const lines = document.getElementById('items').value.split('\n').filter(l => l.trim());
   let items;
   try {
@@ -76,6 +76,8 @@ document.getElementById('run').onclick = async () => {
     <p class="muted">${body.items} items · ${(body.contamination_flagged_share * 100).toFixed(0)}% of items individually above 50%</p>
     <h3 style="font-size:.95rem;margin:.75rem 0 .25rem">Drivers</h3><ul>${drivers}</ul>`;
 };
+
+runAudit();
 
 (async () => {
   const res = await fetch('/districts?limit=10');
