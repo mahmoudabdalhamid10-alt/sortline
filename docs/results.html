@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>SortLine results</title>
+<style>
+ body{font:20px/1.6 system-ui,sans-serif;margin:0;padding:56px 72px;background:#0f1115;color:#e8eaee}
+ h1{font-size:34px;margin:0 0 8px} .sub{color:#9aa4b2;margin:0 0 40px}
+ h2{font-size:22px;margin:40px 0 12px;color:#cbd5e1}
+ table{border-collapse:collapse;width:100%;font-size:19px}
+ th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #2a2f3a}
+ th{color:#9aa4b2;font-weight:600} .best{color:#7ee2a8;font-weight:600}
+ .note{color:#8b95a5;font-size:16px;margin-top:10px}
+</style></head><body>
+<h1>SortLine - results</h1>
+<p class="sub">Held-out data, reproducible from the repo</p>
+
+<h2>Item classification (713 held-out photos)</h2>
+<table>
+<tr><th>model</th><th>accuracy</th><th>macro-F1</th></tr>
+<tr><td>majority class</td><td>0.194</td><td>-</td></tr>
+<tr><td>frozen backbone + linear head</td><td class="best">0.814</td><td class="best">0.813</td></tr>
+</table>
+
+<h2>Contamination estimate (400 simulated bins)</h2>
+<table>
+<tr><th>estimator</th><th>MAE</th><th>RMSE</th><th>correlation</th></tr>
+<tr><td>model probabilities</td><td class="best">0.047</td><td class="best">0.066</td><td class="best">0.902</td></tr>
+<tr><td>argmax treated as certain</td><td>0.049</td><td>0.077</td><td>0.869</td></tr>
+</table>
+
+<h2>District risk (39 backtested weeks, top 10)</h2>
+<table>
+<tr><th>ranking</th><th>precision@10</th></tr>
+<tr><td>model</td><td class="best">0.610</td></tr>
+<tr><td>last week's volume</td><td>0.541</td></tr>
+<tr><td>random</td><td>0.456</td></tr>
+</table>
+<p class="note">ROC AUC 0.650 - a screening aid, not a forecast. Session-leakage and synthetic-bin caveats are in the README.</p>
+</body></html>
