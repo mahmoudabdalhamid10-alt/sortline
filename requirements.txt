@@ -1,0 +1,11 @@
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+Pillow>=10.0
+torch>=2.4
+torchvision>=0.19
+fastapi>=0.110
+uvicorn>=0.29
+pytest>=8.0
+matplotlib>=3.8
+requests>=2.31
