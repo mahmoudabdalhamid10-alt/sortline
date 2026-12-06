@@ -9,3 +9,10 @@ __pycache__/
 # demo recording intermediates
 docs/video/raw/
 docs/video/frames/
+
+# demo build intermediates
+docs/video/build/
+docs/video/segments/
+docs/video/chk/
+docs/video/chk2/
+docs/video/chk3/
